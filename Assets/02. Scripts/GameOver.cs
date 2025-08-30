@@ -77,6 +77,7 @@ public class GameOver : MonoBehaviour
     {
         if(isGameOver) return;
         isGameOver = true;
+        GameManager.Instance.isWin = true;
         isReverseTimer = false;
         isTimerON = false;
         winSound.Mute();

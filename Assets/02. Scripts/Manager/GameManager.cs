@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
     public Fruits.FruitType nextFruitType;
 
     public bool isCollision = true;
+    public bool isWin = false;
 
     public ColorPalette currentColorPalette;
 
@@ -250,7 +251,10 @@ public class GameManager : MonoBehaviour
     private void Reset()
     {
         rotCount = 4;
-        score = 0;
+
+        if (!isWin)
+            score = 0;
+        isWin = false;
         isDragging = false;
         preview.transform.position = previewPosition;
         UIManager.Instance.UIReset();

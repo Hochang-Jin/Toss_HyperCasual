@@ -46,6 +46,7 @@ public class Fruits : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+        if (gameOver.isGameOver) return;
         if (other.gameObject.CompareTag(this.tag))
         {
             if(this.type == (FruitType)(max - 1)) return; // 최종 단계는 합쳐지지 않음
